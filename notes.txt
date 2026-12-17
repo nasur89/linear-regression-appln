@@ -1,0 +1,218 @@
+1) create proper directory structure
+
+realtime-flow
+        data.csv
+        linear.py
+        requirements.txt
+
+
+2) test application locally
+
+        > python -m venv venv
+        > source venv/bin/activate
+        > python -m pip install -r requirements.txt
+        > python -m uvicorn linear:app --reload
+
+        > http://127.0.0.1:8000/docs
+
+
+3) download the additional libraries
+            pytest
+            httpx
+
+    > python -m pip install -r requirements.txt
+
+
+4) create .gitignore file
+
+
+5) push code to github
+
+            > git init
+
+            > git config --global user.name "toolsknowledge"
+            > git config --global user.email "samba.pendela@gmail.com"
+            > git add .
+            > git commit -m "appln ready"
+            > git remote add origin https://github.com/toolsknowledge/realtime-flow-appln.git
+            > git push -u origin main
+
+6) create dev branch and push the code
+
+        > git switch -c dev
+
+        > git push -u origin dev
+
+        > git branch -a
+
+7) add collabrators
+
+8) create branch1 for developer1
+          branch2 for developer2
+
+        developer1
+        **********
+        > cd Desktop
+        > git clone https://github.com/toolsknowledge/realtime-flow-appln.git linear-dev1
+        > code .
+        > cd linear-dev1
+        > git switch -c branch1 origin/dev
+
+        add developer1.txt
+
+        > git add .
+        > git commit -m "developer1.txt file added"
+        > git push -u origin branch1
+
+
+        developer2
+        **********
+        > cd Desktop
+        > git clone https://github.com/toolsknowledge/realtime-flow-appln.git linear-dev2
+        > code .
+        > cd linear-dev2
+        > git switch -c branch2 origin/dev
+
+        add developer2.txt
+
+        > git add .
+        > git commit -m "developer2.txt file added"
+        > git push -u origin branch2
+
+9) pull the code
+        > git pull
+
+
+10) install Docker Desktop
+        > docker --version
+        > docker compose version
+
+11) create Docker Image
+
+        .dockerignore
+        Dockerfile
+
+12) create docker image and run locally
+
+         # build the docker image
+        docker build -t linear-regression-api:v1 .
+        
+        # know the available images
+        docker images
+
+        # run the docker image (container)
+                docker run -d \
+        --name linear-regression-container \
+        -p 8010:8010 \
+        linear-regression-api:v1
+
+
+
+        # remove docker images
+        docker rmi ID
+
+        # remove the container
+        docker rm container-name
+        
+
+        # know the running containers
+        docker ps
+
+launch the below URL
+        > http://127.0.0.1:8010/docs
+
+
+
+Step 13.
+        check container running status
+        ******************************
+        > docker ps -a
+
+        stop the containers
+        *******************
+        > docker stop ID
+
+        remove container
+        ***************
+        > docker rm ID
+
+        know images
+        ***********
+        > docker images
+        
+        remove images
+        *************
+        > docker rmi IMAGE 
+        > docker rmi IMAGE 
+
+        build the image
+        ***************
+        docker build -t linear-regression-api:v1 .
+
+        create container and run the image
+        **********************************
+        docker run -d \
+        --name linear-regression-container \
+        -p 8010:8010 \
+        linear-regression-api:v1
+
+        Testing URL
+        ***********
+        http://127.0.0.1:8010/docs
+
+ 
+
+
+Step 14.
+        create repo in Docker Hub
+                https://hub.docker.com/
+
+        in general we will use Docker Hub to store "Docker Images"
+
+        repository name : linear-regression-api
+        Visibility : public (recomended : private)
+        Short Description : Linear Regression FastAPI Application
+
+        URL : docker.io/excelr/linear-regression-api
+
+
+Step 15.
+        connect to repo
+
+        > docker login
+
+        Login Succeeded
+
+Step 16.
+        build docker image compatable with AWS (linux)
+
+        docker buildx build \
+  --platform linux/amd64 \
+  --load \
+  -t excelr/linear-regression-api:v1 .
+
+        buildx - advanced docker image builder
+        --platform linux/amd64 -- build for intel systems/linux
+        --load -- load image from Docker Desktop
+        -t - name of the new image
+
+docker images
+
+Step 17.
+        push latest image to Docker Hub
+
+        docker push excelr/linear-regression-api:v1
+
+        v1: digest: sha256:0df24822cda6f2eca4f24a838edf410793c44f3ccbd9debbb2bdacd3fd279dc7 size: 856
+
+Step 18.
+        pull image from Docker Hub (Docker Desktop)
+
+        > docker rmi excelr/linear-regression-api:v1 (Docker Desktop)
+        > docker pull --platform linux/amd64 excelr/linear-regression-api:v1 (Downloading from Docker Hub)
+        > docker run -d \
+  --name linear-regression-api-test \
+  -p 8010:8010 \
+  excelr/linear-regression-api:v1
+
+  http://127.0.0.1:8010/docs

@@ -1,0 +1,36 @@
+1) create proper directory structure and test appln locally
+
+        appln
+            data.csv
+            linear.py
+            requirements.txt
+            .gitignore
+            .dockerignore
+
+        > python -m venv venv
+        > source venv/bin/activate
+        > pip install -r requirements.txt
+        > uvicorn linear:app --reload
+        http://127.0.0.1:8000/docs
+
+2) push code to "main" & "dev" branch
+
+            main - prod - EC2
+            dev - developers & QA - EC1
+
+            URL : https://github.com/toolsknowledge/linear-regression-appln.git
+
+        > git init      # initilize the git
+        > git config --global user.name "toolsknowledge"    # config username
+        > git config --global user.email "samba.pendela@gmail.com"      # config email
+        > git add .     # add all coding files
+        > git commit -m "appln ready for real time flow"        # commit the data
+        > git remote add origin URL
+        > git push -u origin main       # push prod branch
+
+        > git switch -c dev         # create and switch to dev branch
+        > git push -u origin dev    # push to dev&qa team branch
+
+        > git branch                # know all the branchs
+
+        > git config --list         # know the global credentilas
